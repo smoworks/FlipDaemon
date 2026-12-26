@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 -ISBu /usr/lib/flipdaemon/cli.py "$@"

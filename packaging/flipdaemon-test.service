@@ -1,0 +1,30 @@
+[Unit]
+Conflicts=l2-yoga-tablet.service flipdaemon.service
+After=flipdaemon.service
+Description=FlipDaemon – geführter Tablet-Test
+After=l2-yoga-tablet.service systemd-modules-load.service systemd-udev-trigger.service sys-kernel-debug.mount
+StartLimitIntervalSec=90
+StartLimitBurst=4
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/python3 -I -S -B -u /usr/lib/flipdaemon/daemon.py trial
+TimeoutStartSec=25s
+TimeoutStopSec=5s
+WatchdogSec=20s
+Restart=no
+RuntimeMaxSec=110s
+RestartSec=5s
+RestartPreventExitStatus=78
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID CAP_SYS_MODULE
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictRealtime=yes
+LockPersonality=yes
+UMask=0077
+

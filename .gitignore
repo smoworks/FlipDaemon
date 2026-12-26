@@ -1,0 +1,15 @@
+dist/
+__pycache__/
+*.pyc
+*.aml
+*.dsl
+*.bin
+*.log
+*.deb
+*.zip
+*.sha256
+*.journal
+*.dat
+.env
+verified
+previous.json

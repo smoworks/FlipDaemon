@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+case "$1" in
+ remove|deconfigure)
+    if [ -d /run/systemd/system ]; then
+        systemctl stop flipdaemon-test.service
+        systemctl disable --now flipdaemon.service
+    fi
+    echo "FlipDaemon gestoppt. Frühere Tablet-Dienste werden bei der Paketentfernung nicht automatisch gestartet."
+ ;;
+esac
+exit 0

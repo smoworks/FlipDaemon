@@ -1,0 +1,29 @@
+[Unit]
+Description=FlipDaemon – automatischer Tabletmodus
+After=l2-yoga-tablet.service systemd-modules-load.service systemd-udev-trigger.service sys-kernel-debug.mount
+StartLimitIntervalSec=90
+StartLimitBurst=4
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/python3 -I -S -B -u /usr/lib/flipdaemon/daemon.py service
+TimeoutStartSec=25s
+TimeoutStopSec=5s
+WatchdogSec=20s
+Restart=on-failure
+RestartSec=5s
+RestartPreventExitStatus=78
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID CAP_SYS_MODULE
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictRealtime=yes
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
